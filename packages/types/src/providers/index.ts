@@ -17,6 +17,7 @@ export * from "./inception.js"
 export * from "./minimax.js"
 export * from "./glama.js"
 // kilocode_change end
+export * from "./agentica.js"
 export * from "./groq.js"
 export * from "./huggingface.js"
 export * from "./io-intelligence.js"
