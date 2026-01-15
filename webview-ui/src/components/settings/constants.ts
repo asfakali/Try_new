@@ -25,7 +25,7 @@ import {
 	featherlessModels,
 	minimaxModels,
 	basetenModels,
-} from "../../../../packages/types/src"
+} from "@roocode/types"
 
 export const MODELS_BY_PROVIDER: Partial<Record<ProviderName, Record<string, ModelInfo>>> = {
 	anthropic: anthropicModels,
