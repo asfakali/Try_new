@@ -1002,6 +1002,12 @@ export class ExtensionHost extends EventEmitter {
 		if (configState.requestDelaySeconds !== undefined) {
 			autoApprovalSettings.requestDelaySeconds = configState.requestDelaySeconds
 		}
+		if (configState.requestRetryMax !== undefined) {
+			autoApprovalSettings.requestRetryMax = configState.requestRetryMax
+		}
+		if (configState.requestRetryStrategy !== undefined) {
+			autoApprovalSettings.requestRetryStrategy = configState.requestRetryStrategy
+		}
 		if (configState.alwaysAllowMcp !== undefined) {
 			autoApprovalSettings.alwaysAllowMcp = configState.alwaysAllowMcp
 		}
