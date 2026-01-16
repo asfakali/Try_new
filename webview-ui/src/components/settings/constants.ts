@@ -25,7 +25,7 @@ import {
 	featherlessModels,
 	minimaxModels,
 	basetenModels,
-} from "@roo-code/types"
+} from "@roocode/types"
 
 export const MODELS_BY_PROVIDER: Partial<Record<ProviderName, Record<string, ModelInfo>>> = {
 	anthropic: anthropicModels,
@@ -53,6 +53,7 @@ export const MODELS_BY_PROVIDER: Partial<Record<ProviderName, Record<string, Mod
 	featherless: featherlessModels,
 	minimax: minimaxModels,
 	baseten: basetenModels,
+	agentica: {}, // Agentica placeholder
 }
 
 export const PROVIDERS = [
@@ -63,6 +64,7 @@ export const PROVIDERS = [
 	{ value: "cerebras", label: "Cerebras" },
 	{ value: "gemini", label: "Google Gemini" },
 	{ value: "doubao", label: "Doubao" },
+	{ value: "agentica", label: "Agentica" },
 	// kilocode_change start
 	{ value: "inception", label: "Inception" },
 	{ value: "gemini-cli", label: "Gemini CLI" },
