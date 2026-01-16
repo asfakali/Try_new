@@ -2186,6 +2186,7 @@ export class ClineProvider
 			yoloGatekeeperApiConfigId, // kilocode_change: AI gatekeeper for YOLO mode
 			selectedMicrophoneDevice, // kilocode_change: Selected microphone device for STT
 			isBrowserSessionActive,
+			ralphEnabled, // kilocode_change
 		} = await this.getState()
 
 		// kilocode_change start: Get active model for virtual quota fallback UI display
@@ -2433,6 +2434,7 @@ export class ClineProvider
 				}
 			})(),
 			debug: vscode.workspace.getConfiguration(Package.name).get<boolean>("debug", false),
+			ralphEnabled: ralphEnabled ?? false, // kilocode_change
 		}
 	}
 
@@ -2736,6 +2738,7 @@ export class ClineProvider
 				}
 			})(),
 			appendSystemPrompt: stateValues.appendSystemPrompt, // kilocode_change: CLI append system prompt
+			ralphEnabled: stateValues.ralphEnabled ?? false, // kilocode_change
 		}
 	}
 

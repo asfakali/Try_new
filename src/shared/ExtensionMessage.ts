@@ -468,6 +468,7 @@ export type ExtensionState = Pick<
 	| "maxGitStatusFiles"
 	| "requestDelaySeconds"
 	| "selectedMicrophoneDevice" // kilocode_change: Selected microphone device for STT
+	| "ralphEnabled" // kilocode_change: Ralph mode (infinite loop)
 > & {
 	version: string
 	clineMessages: ClineMessage[]

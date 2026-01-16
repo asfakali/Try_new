@@ -243,6 +243,7 @@ export const globalSettingsSchema = z.object({
 	lastModeExportPath: z.string().optional(),
 	lastModeImportPath: z.string().optional(),
 	appendSystemPrompt: z.string().optional(), // kilocode_change: Custom text to append to system prompt (CLI only)
+	ralphEnabled: z.boolean().optional(), // kilocode_change: Ralph mode (infinite loop)
 })
 
 export type GlobalSettings = z.infer<typeof globalSettingsSchema>
