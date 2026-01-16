@@ -61,6 +61,8 @@ export function mapConfigToExtensionState(
 			alwaysAllowBrowser: autoApprovalEnabled && (autoApproval?.browser?.enabled ?? false),
 			alwaysApproveResubmit: autoApprovalEnabled && (autoApproval?.retry?.enabled ?? false),
 			requestDelaySeconds: autoApproval?.retry?.delay ?? 10,
+			requestRetryMax: autoApproval?.retry?.max ?? 0, // kilocode_change
+			requestRetryStrategy: autoApproval?.retry?.strategy ?? "exponential", // kilocode_change
 			alwaysAllowMcp: autoApprovalEnabled && (autoApproval?.mcp?.enabled ?? false),
 			alwaysAllowModeSwitch: autoApprovalEnabled && (autoApproval?.mode?.enabled ?? false),
 			alwaysAllowSubtasks: autoApprovalEnabled && (autoApproval?.subtasks?.enabled ?? false),
