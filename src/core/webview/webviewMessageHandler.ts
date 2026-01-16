@@ -1947,6 +1947,10 @@ export const webviewMessageHandler = async (
 			await provider.postStateToWebview()
 			break
 		// kilocode_change end
+		case "ralphEnabled":
+			await updateGlobalState("ralphEnabled", message.bool ?? false)
+			await provider.postStateToWebview()
+			break
 		case "enhancePrompt":
 			if (message.text) {
 				try {

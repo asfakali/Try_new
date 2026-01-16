@@ -169,6 +169,28 @@ export class AttemptCompletionTool extends BaseTool<"attempt_completion"> {
 				}
 			}
 
+			// kilocode_change start: Ralph mode (infinite loop)
+			const provider = task.providerRef.deref()
+			const state = await provider?.getState()
+			if (state?.ralphEnabled && provider) {
+				const firstPrompt = task.metadata.task
+				const images = task.metadata.images
+				
+				// Reset the task by creating a new one with the same prompt
+				setTimeout(async () => {
+					try {
+						await provider.createTask(firstPrompt, images)
+						// Notify the UI to reset
+						await provider.postMessageToWebview({ type: "invoke", invoke: "newChat" })
+					} catch (error) {
+						console.error("[AttemptCompletionTool] Failed to restart task in Ralph mode:", error)
+						vscode.window.showErrorMessage(`Ralph mode failed to restart: ${error instanceof Error ? error.message : String(error)}`)
+					}
+				}, 1000) // Small delay to let the completion message settle
+				return
+			}
+			// kilocode_change end
+
 			const { response, text, images } = await task.ask("completion_result", "", false)
 
 			if (response === "yesButtonClicked") {

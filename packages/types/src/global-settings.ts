@@ -243,6 +243,8 @@ export const globalSettingsSchema = z.object({
 	lastModeExportPath: z.string().optional(),
 	lastModeImportPath: z.string().optional(),
 	appendSystemPrompt: z.string().optional(), // kilocode_change: Custom text to append to system prompt (CLI only)
+	ralphEnabled: z.boolean().optional(), // kilocode_change: Ralph mode (infinite loop)
+	alwaysAllowRalph: z.boolean().optional(), // kilocode_change: Whether to show Ralph button in chat
 })
 
 export type GlobalSettings = z.infer<typeof globalSettingsSchema>
@@ -367,6 +369,7 @@ export const EVALS_SETTINGS: RooCodeSettings = {
 	alwaysAllowModeSwitch: true,
 	alwaysAllowSubtasks: true,
 	alwaysAllowExecute: true,
+	alwaysAllowRalph: false, // kilocode_change
 	alwaysAllowFollowupQuestions: true,
 	followupAutoApproveTimeoutMs: 0,
 	allowedCommands: ["*"],
