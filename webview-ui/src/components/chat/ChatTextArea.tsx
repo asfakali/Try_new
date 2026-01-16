@@ -166,6 +166,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 			experiments, // kilocode_change: For speechToText experiment flag
 			ralphEnabled, // kilocode_change
 			setRalphEnabled, // kilocode_change
+			alwaysAllowRalph, // kilocode_change
 		} = useExtensionState()
 
 		// kilocode_change start: Manage STT status and error state with auto-clearing
@@ -1933,6 +1934,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								</div>
 
 								{/* kilocode_change start: Ralph mode toggle */}
+								{alwaysAllowRalph && (
 								<StandardTooltip content={`Ralph Mode ${ralphEnabled ? "on" : "off"}`}>
 									<button
 										aria-label={`Ralph Mode ${ralphEnabled ? "on" : "off"}`}
@@ -1957,6 +1959,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										<Infinity className="w-4 h-4" />
 									</button>
 								</StandardTooltip>
+								)}
 								{/* kilocode_change end */}
 
 								<KiloProfileSelector
